@@ -85,6 +85,119 @@ properties:
           Configure a power alarm threshold for the Power sourcing equipment (in percentages %).
         type: number
         default: 90
+      scheduling-profiles:
+        description:
+          List of system-wide PoE scheduling profiles. Each profile is a named
+          time window that PoE ports reference by name in
+          ethernet.poe.scheduling.profiles. A profile has exactly one window,
+          either absolute (one-time) or periodic (weekly, per day). A port with
+          scheduling enabled is powered while any of its referenced profiles is
+          active, and unpowered outside all of them.
+          Times are evaluated in device local time (see unit.timezone). Until
+          the device clock is synchronized, scheduling is not applied and ports
+          follow admin-mode only.
+          Profile names must be unique. A device must reject the whole
+          configuration if profile names are not unique, if a start time is not
+          earlier than its end time, or if a date does not exist
+          (e.g. 2026-02-31).
+        type: array
+        items:
+          oneOf:
+            - type: object
+              required:
+                - name
+                - absolute
+              properties:
+                name:
+                  description:
+                    Unique name of the scheduling profile, referenced by
+                    ethernet.poe.scheduling.profiles.
+                  type: string
+                  minLength: 1
+                  maxLength: 32
+                  examples:
+                    - schedule1
+                absolute:
+                  description:
+                    One-time window between two dates and times.
+                  type: object
+                  required:
+                    - start-time
+                    - end-time
+                  properties:
+                    start-time:
+                      description:
+                        Start of the window, in the format "YYYY-MM-DD HH:MM".
+                      type: string
+                      pattern: "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01]) ([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      examples:
+                        - "2026-12-24 00:00"
+                    end-time:
+                      description:
+                        End of the window, in the format "YYYY-MM-DD HH:MM".
+                      type: string
+                      pattern: "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01]) ([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      examples:
+                        - "2026-12-26 00:00"
+            - type: object
+              required:
+                - name
+                - periodic
+              properties:
+                name:
+                  description:
+                    Unique name of the scheduling profile, referenced by
+                    ethernet.poe.scheduling.profiles.
+                  type: string
+                  minLength: 1
+                  maxLength: 32
+                  examples:
+                    - schedule3
+                periodic:
+                  description:
+                    Weekly window that repeats on the selected weekdays. The
+                    window lies within 00:00-24:00 of each selected day and does
+                    not cross midnight; an overnight schedule is configured as
+                    two profiles.
+                  type: object
+                  required:
+                    - weekdays
+                    - start-time
+                    - end-time
+                  properties:
+                    weekdays:
+                      description:
+                        Days of the week on which the window applies.
+                      type: array
+                      minItems: 1
+                      uniqueItems: true
+                      items:
+                        type: string
+                        enum:
+                          - Mon
+                          - Tue
+                          - Wed
+                          - Thu
+                          - Fri
+                          - Sat
+                          - Sun
+                      examples:
+                        - [ "Wed", "Thu", "Fri" ]
+                    start-time:
+                      description:
+                        Daily start of the window, in the format "HH:MM".
+                      type: string
+                      pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      examples:
+                        - "00:00"
+                    end-time:
+                      description:
+                        Daily end of the window, in the format "HH:MM".
+                        "24:00" means the end of the day (midnight).
+                      type: string
+                      pattern: "^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$"
+                      examples:
+                        - "12:00"
   multicast:
     description:
       This sections describes the system-wide (unit) multicast configuration object.

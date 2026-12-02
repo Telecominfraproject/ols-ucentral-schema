@@ -269,6 +269,7 @@ properties:
       - Multicast-VLAN-Registration
       # PoE
       - PoE-Reset
+      - PoE-Scheduling
       # .1X
       - Port-Access-Control
       - PAC-Dynamic-Auth

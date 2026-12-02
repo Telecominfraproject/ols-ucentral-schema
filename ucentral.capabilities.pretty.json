@@ -334,6 +334,7 @@
                     "Routing-IPv6-Port-Forward",
                     "Multicast-VLAN-Registration",
                     "PoE-Reset",
+                    "PoE-Scheduling",
                     "Port-Access-Control",
                     "PAC-Dynamic-Auth",
                     "mac-address-bypass",
