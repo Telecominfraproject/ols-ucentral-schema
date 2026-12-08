@@ -401,6 +401,46 @@
                                 "description": "Option to force device's PSE (Power sourcing equipment) to invoke a PoE port reset sequence. This option can be used to reset PoE port without flickering it via <admin-mode> down/up sequence.",
                                 "type": "boolean"
                             },
+                            "pd-alive": {
+                                "description": "This section describes the per-port PD Alive configuration. The switch monitors the powered device (PD) on the port by ping and power-cycles the port when the PD stops responding. The switch sends one ping to client-ip and waits up to 2 seconds for a reply, then waits 10 seconds before the next ping. A successful reply resets the failure count. After 3 consecutive failed pings, the port is power-cycled. The port is power-cycled at most max-power-cycles times in a row while the PD does not recover. After the limit is reached, the switch stops power-cycling the port, keeps it powered and keeps pinging the PD. The count resets to 0 when the PD answers a ping, when the pd-alive configuration changes, or when the switch reboots. Each time PoE power is applied, the switch waits start-delay seconds before it starts pinging. PD Alive is inactive while admin-mode is <false>, and is suspended while PoE scheduling keeps the port powered off. Only valid in an ethernet entry that selects exactly one port. A device must reject the whole configuration if pd-alive is set in an entry that selects more than one port.",
+                                "type": "object",
+                                "required": [
+                                    "client-ip"
+                                ],
+                                "properties": {
+                                    "enable": {
+                                        "description": "Enable or disable PD Alive on this port.",
+                                        "type": "boolean",
+                                        "default": false
+                                    },
+                                    "client-ip": {
+                                        "description": "IP address (IPv4 or IPv6) of the PD to ping. Whether IPv6 is supported depends on the device implementation.",
+                                        "type": "string",
+                                        "format": "uc-ip",
+                                        "examples": [
+                                            "192.168.2.111"
+                                        ]
+                                    },
+                                    "start-delay": {
+                                        "description": "Time in seconds to wait after PoE power is applied before pinging starts, so the PD can boot.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "default": 30,
+                                        "examples": [
+                                            30
+                                        ]
+                                    },
+                                    "max-power-cycles": {
+                                        "description": "Maximum number of consecutive power cycles while the PD does not recover.",
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "default": 5,
+                                        "examples": [
+                                            5
+                                        ]
+                                    }
+                                }
+                            },
                             "detection": {
                                 "description": "The detection mode is used to set the type of devices that are allowed for powering up. The PoE controller can be configured to detect only IEEE standard devices or pre-IEEE legacy devices (which were pre-standard - non-IEEE 802.3af compliant). For example, if \"dot3af\" is used (PoE, max up to 15.4 W), and Powered Device drains >15.4W, Power sourcing equipment won't allow this port to drain power.",
                                 "type": "string",

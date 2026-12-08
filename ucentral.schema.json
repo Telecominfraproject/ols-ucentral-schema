@@ -381,6 +381,41 @@
                         "do-reset": {
                             "type": "boolean"
                         },
+                        "pd-alive": {
+                            "type": "object",
+                            "required": [
+                                "client-ip"
+                            ],
+                            "properties": {
+                                "enable": {
+                                    "type": "boolean",
+                                    "default": false
+                                },
+                                "client-ip": {
+                                    "type": "string",
+                                    "format": "uc-ip",
+                                    "examples": [
+                                        "192.168.2.111"
+                                    ]
+                                },
+                                "start-delay": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "default": 30,
+                                    "examples": [
+                                        30
+                                    ]
+                                },
+                                "max-power-cycles": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "default": 5,
+                                    "examples": [
+                                        5
+                                    ]
+                                }
+                            }
+                        },
                         "detection": {
                             "type": "string",
                             "examples": [
