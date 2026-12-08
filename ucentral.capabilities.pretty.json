@@ -333,6 +333,7 @@
                     "Routing-IPv6-DHCP-Stateless",
                     "Routing-IPv6-Port-Forward",
                     "Multicast-VLAN-Registration",
+                    "PoE-PD-Alive",
                     "PoE-Reset",
                     "PoE-Scheduling",
                     "Port-Access-Control",
